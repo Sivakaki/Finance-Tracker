@@ -37,7 +37,7 @@ function KPICard({ label, value, subtext, icon: Icon, color, trend }) {
     <div className="kpi-card glass-panel">
       <div className="kpi-header">
         <span className="kpi-label">{label}</span>
-        <div className="kpi-icon" style={{ background: color + "15", color }}>
+        <div className="kpi-icon" style={{ background: color + "20", color }}>
           <Icon size={18} />
         </div>
       </div>

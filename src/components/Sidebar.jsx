@@ -34,7 +34,7 @@ export default function Sidebar() {
           <Wallet size={20} />
         </div>
         <div className="logo-text">
-          <span className="logo-title">FinTrack</span>
+          <span className="logo-title">FlowFunds</span>
         </div>
       </div>
 
