@@ -1,123 +1,159 @@
-# 📊 FinTrack: Personal Finance Dashboard
+# BalanceIQ — Personal Finance Dashboard
 
-FinTrack is a modern, responsive, and feature-rich **Personal Finance Dashboard** built with React. It helps users manage their income, track expenses, set budget limits, monitor savings goals, and gain actionable insights into their financial health. 
-
-The application utilizes local storage for persistent data, supports both light and dark modes, and displays key trends using beautiful interactive charts.
+A full-stack personal finance management application built with React, Vite, Express, and MongoDB. BalanceIQ helps users track income and expenses, manage multiple wallets, set budgets and financial goals, automate recurring transactions, and visualize spending patterns through interactive analytics.
 
 ---
 
-## ✨ Features
+## Features
 
-### 1. 📈 Comprehensive Dashboard & KPIs
-- **Key Metrics**: Track Total Income, Total Expenses, Net Savings, and Savings Rate at a glance.
-- **Dynamic Month Navigation**: Easily browse financial data month-by-month with standard forward/backward controls.
-- **Smart Financial Health Score**: A dynamic 0–100 score calculated based on:
-  - Savings rate performance (40% weight)
-  - Budget compliance and over-spend monitoring (40% weight)
-  - Savings goals progress (20% weight)
-- **AI-Style Actionable Insights**: Automatically generates alerts, warnings, and positive reinforcement depending on your spending habits, budget limits, and financial milestones.
-
-### 2. 💸 Detailed Transaction Management
-- Log transactions as either **Income** or **Expense**.
-- Categorize transactions under predefined fields (e.g., Housing, Food & Dining, Travel, Freelance, Investments).
-- Quick actions to add, update, or delete transactions.
-- **Export to CSV**: Download your monthly transactions as a CSV spreadsheet with a single click.
-
-### 3. 🛡️ Budget Planner
-- Establish monthly limits for individual expense categories.
-- Real-time progress bars showing budget utilization percentages.
-- Visual alerts (red warning indicators) when a category exceeds its allocated budget.
-
-### 4. 🎯 Savings Goals Tracker
-- Define savings goals with target amounts and deadlines.
-- Track days remaining until the goal deadline.
-- Log contributions directly to specific goals with automated progress tracking.
-
-### 5. 📊 Visual Analytics (Interactive Charts)
-- **6-Month Trend Chart**: A smooth Area Chart (via Recharts) tracking Income vs. Expenses over the last six months.
-- **Spending Split**: An interactive Pie Chart visualizing the percentage distribution of expenses across categories.
-
-### 6. 🌗 Theme Engine & UX
-- Native **Light Mode** and **Dark Mode** toggle.
-- Glassmorphic UI design panels with smooth hover effects, micro-animations, and full responsiveness across devices.
-- Local storage sync to persist all user transaction history, settings, and theme preferences.
+- **Authentication & Security**
+  - JWT-based authentication with access & refresh tokens (`httpOnly` cookies)
+  - User registration, login, forgot password, and reset password flows
+  - Rate limiting and protected routes
+- **Dashboard & Analytics**
+  - Overview of total balance, income, expenses, and savings
+  - Interactive charts powered by Recharts
+- **Transactions**
+  - Create, edit, delete, and filter income/expense transactions
+  - Bulk CSV transaction import
+- **Wallets**
+  - Manage multiple accounts/wallets with automatic balance adjustments
+- **Budgets**
+  - Set category-based spending limits and track budget utilization
+- **Financial Goals**
+  - Create and track progress toward savings and financial targets
+- **Recurring Transactions**
+  - Schedule automated recurring income/expenses via background cron jobs (`node-cron`)
+- **Categories & Households**
+  - Custom transaction categories
+  - Household sharing support
+- **Settings**
+  - User profile and preference management
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **Frontend Framework**: [React 18](https://react.dev/)
-- **Visualizations / Charts**: [Recharts](https://recharts.org/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Styling**: Vanilla CSS (utilizing custom variables, CSS grids, and flex layouts)
-- **Utilities**: `uuid` (for unique transaction & goal identifiers)
-- **Build System**: Create React App (react-scripts)
+### Frontend
+- **Framework:** React 18 + Vite
+- **Routing:** React Router DOM v7
+- **Charts:** Recharts
+- **Icons:** Lucide React
+- **HTTP Client:** Axios
+- **Notifications:** React Hot Toast
+
+### Backend
+- **Runtime & Framework:** Node.js + Express (ES Modules)
+- **Database:** MongoDB + Mongoose
+- **Authentication:** JSON Web Tokens (`jsonwebtoken`) + `bcryptjs` + `cookie-parser`
+- **File Uploads & CSV:** `multer` + `csv-parser`
+- **Scheduling:** `node-cron`
+- **Security:** `cors`, `express-rate-limit`
 
 ---
 
-## 📁 Directory Structure
+## Project Structure
 
 ```text
 finance-dashboard/
-├── index.html              # HTML entry point
-├── vite.config.js          # Vite config
-├── src/
-│   ├── components/         # React UI Components
-│   │   ├── Analytics.jsx   # Visual charts and summaries page
-│   │   ├── Budgets.jsx     # Budget limits builder and progress bars
-│   │   ├── Dashboard.jsx   # Main overview, health score, and insights
-│   │   ├── Goals.jsx       # Savings goal logger
-│   │   ├── Sidebar.jsx     # Primary navigation and theme/data settings
-│   │   └── Transactions.jsx# Detailed list & creation of records
-│   ├── context/
-│   │   └── FinanceContext.jsx # Global state manager (Reducers, actions, computed helpers)
-│   ├── utils/
-│   │   └── formatters.js   # Indian Rupee formatting, CSV exporter, date utilities
-│   ├── App.jsx             # Root layout and tab router
-│   ├── App.css             # Main layout styles
-│   ├── index.jsx           # React mounting file
-│   └── index.css           # Global theme variables, reset styles, and scrollbars
-├── package.json            # Node dependencies and scripts
-└── README.md               # Documentation (this file)
+├── backend/
+│   ├── src/
+│   │   ├── config/          # Database connection (db.js)
+│   │   ├── controllers/     # Route handlers (auth, transactions, budgets, wallets, goals, etc.)
+│   │   ├── jobs/            # Scheduled cron jobs (recurringJob.js)
+│   │   ├── middleware/      # Auth, error handling, rate limiting, file upload
+│   │   ├── models/          # Mongoose schemas (User, Transaction, Wallet, Budget, etc.)
+│   │   ├── routes/          # Express API routes
+│   │   ├── utils/           # Helpers (ApiError, ApiResponse, asyncHandler, wallet balance)
+│   │   ├── app.js           # Express app configuration
+│   │   ├── constants.js     # App constants
+│   │   └── server.js        # Server entry point
+│   ├── .env.example         # Environment variable template
+│   └── package.json
+└── frontend/
+    ├── src/
+    │   ├── api/             # Axios instance & API configuration
+    │   ├── components/      # UI components (Dashboard, Analytics, Transactions, Budgets, etc.)
+    │   │   └── auth/        # Login, Register, ForgotPassword, ResetPassword
+    │   ├── context/         # AuthContext & FinanceContext
+    │   ├── utils/           # Formatting helpers
+    │   ├── App.jsx
+    │   └── index.jsx
+    ├── index.html
+    ├── vite.config.js
+    └── package.json
 ```
 
 ---
 
-## 🚀 Getting Started
-
-Follow these steps to set up and run the project locally on your machine.
+## Getting Started
 
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) installed (v16+ recommended).
 
-### Installation
-1. Clone or navigate to the project directory:
-   ```bash
-   cd finance-dashboard
-   ```
+- **Node.js** (v18+ recommended)
+- **MongoDB** (local instance or MongoDB Atlas cluster)
 
-2. Install the dependencies:
-   ```bash
-   npm install
-   ```
+### 1. Clone the repository
 
-### Running the App
-Start the local development server:
 ```bash
+git clone <repository-url>
+cd finance-dashboard
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file in `backend/` based on `.env.example`:
+
+```env
+PORT=5000
+JWT_ACCESS_SECRET=change_this_access_secret_in_production
+JWT_REFRESH_SECRET=change_this_refresh_secret_in_production
+JWT_ACCESS_EXPIRES_IN=15m
+JWT_REFRESH_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
+NODE_ENV=development
+
+MONGODB_USERNAME="<username>"
+MONGODB_PASSWORD="<password>"
+MONGODB_URI="mongodb+srv://<username>:<password>@cluster0.cryhiqo.mongodb.net"
+```
+
+Start the backend server:
+
+```bash
+# Development (with nodemon)
+npm run dev
+
+# Production
+npm start
+```
+
+### 3. Frontend Setup
+
+Open a new terminal in the `frontend/` directory:
+
+```bash
+cd frontend
+npm install
 npm run dev
 ```
-The app will run at [http://localhost:3000](http://localhost:3000) in your web browser.
 
-### Building for Production
-Create an optimized production build of the project:
-```bash
-npm run build
-```
-This builds the app for production to the `dist` folder. It correctly bundles React in production mode and optimizes the build for the best performance.
+The frontend will be available at `http://localhost:5173` and the backend API at `http://localhost:5000`.
 
 ---
 
-## 🌐 Localization & Customization
+## Available Scripts
 
-- **Indian Rupee Formatting**: FinTrack is preset to use Indian Standard currency formatting (`en-IN` / `₹`). Large figures are formatted to Lakhs (`L`) and Thousands (`K`) where appropriate. You can change the currency settings under [src/utils/formatters.js](file:///c:/Users/sivak/OneDrive/Documents/WEB%20DEV/projects/React%20Projects/finance-dashboard/src/utils/formatters.js).
-- **Categories & Colors**: Custom categories and their corresponding colors can be easily updated in [src/context/FinanceContext.jsx](file:///c:/Users/sivak/OneDrive/Documents/WEB%20DEV/projects/React%20Projects/finance-dashboard/src/context/FinanceContext.jsx).
+### Backend (`backend/`)
+- `npm run dev` — Start the Express server with `nodemon` for development
+- `npm start` — Start the Express server with `node`
+
+### Frontend (`frontend/`)
+- `npm run dev` — Start the Vite development server
+- `npm run build` — Build the production bundle
+- `npm run preview` — Preview the production build locally
